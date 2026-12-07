@@ -66,6 +66,10 @@ export const addNote = (state) => (key) => (value) => {
         state.notes.set(key, values);
     return state.notes;
 };
+export const setHighlight = (state) => (key) => {
+    state.highlightedSquares = getCommons(state)(key);
+    return state;
+};
 export const removeAllNotes = (state) => (key) => {
     state.notes.set(key, new Set());
 };

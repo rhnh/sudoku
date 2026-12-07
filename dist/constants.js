@@ -38,6 +38,9 @@ export const shortcutKeysArray = [
     ['i', 'Show info'],
     ['Arrows Keys and WASD', 'Move around the board'],
     ['Ctrl+Click', 'Select multiple squares'],
-    ['Ctrl+s', 'Should FEN Input'],
+    ['f', 'Should FEN Input'],
+    ['t', 'show themes'],
+    ['x', 'switch random themes'],
+    ['h', 'hide hints'],
 ];
 //# sourceMappingURL=constants.js.map

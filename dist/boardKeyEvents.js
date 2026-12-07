@@ -1,9 +1,8 @@
 import { renderNotes, updateSquares } from './board';
-import { setHighlight } from './boardMouseEvents';
 import { BOARD_SIZE } from './constants';
 import { Box, id } from './lib';
 import { isPlaying } from './state';
-import { addNote, addUserInput, removingAllRelatedNotes, setDuplicates } from './utils';
+import { addNote, addUserInput, removingAllRelatedNotes, setDuplicates, setHighlight } from './utils';
 export function boardKeyEvents(state) {
     if (state.keyListenerBound)
         return state;
@@ -21,7 +20,6 @@ export const moveSelection = (state) => (x, y) => {
     const current = state.selectedSquares[0];
     if (!current)
         return state;
-    console.log(current[1], x, y);
     const colIdx = (COLS.indexOf(current[0]) + x + BOARD_SIZE) % BOARD_SIZE;
     const row = ((Number(current[1]) - 1 + y + BOARD_SIZE) % BOARD_SIZE) + 1;
     const next = makeKey(colIdx, row);
@@ -49,8 +47,11 @@ const onKeyDown = (state) => (e) => {
         document.location.reload();
         return state;
     }
+    if (input === 'h') {
+        state.isNoteVisible = !state.isNoteVisible;
+        return Box(state).map(setDuplicates).map(renderNotes).map(updateSquares).fold(id);
+    }
     const dir = ARROWS[e.key];
-    console.log(dir, e.key);
     if (dir && isPlaying(state.gameState))
         return moveSelection(state)(dir[0], dir[1]);
     if (input === ' ' || e.code === 'Space') {
@@ -70,9 +71,14 @@ const onKeyDown = (state) => (e) => {
         state.overlay = 'info';
         state.hardRerender(state);
     }
-    if (e.ctrlKey && input === 's') {
+    if (input === 's') {
         state.isModalOn = !state.isModalOn;
         state.overlay = 'settings';
+        state.hardRerender(state);
+    }
+    if (input === 'x') {
+        const randomTheme = state.themes[Math.floor(Math.random() * state.themes.length)];
+        state.currentTheme = randomTheme;
         state.hardRerender(state);
     }
     if (input === 't') {

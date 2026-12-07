@@ -6,6 +6,7 @@ import { setApi } from './api';
 import { renderSquares } from './board';
 import { boardKeyEvents } from './boardKeyEvents';
 import { boardMouseEvent } from './boardMouseEvents';
+import { themes } from './constants';
 import { Box } from './lib';
 import { renderBase, renderSidebar } from './render';
 import { renderGrid } from './svg';
@@ -14,6 +15,7 @@ export const sudoku = ({ root, levelEasy = 37, currentTheme = 'dracula', squares
     if (!root)
         throw new Error('No Element found');
     const headlessState = {
+        themes,
         currentLevel: levelEasy,
         currentTheme,
         gameState: 'idle',
@@ -24,6 +26,7 @@ export const sudoku = ({ root, levelEasy = 37, currentTheme = 'dracula', squares
         solutions,
         notes: new Map(),
         isNote: false,
+        isNoteVisible: true,
         isZenMode: false,
         seconds: 0,
         lastMoves: [],

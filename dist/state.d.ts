@@ -49,9 +49,11 @@ export interface HeadlessState {
     selectedSquares: Key[];
     currentLevel: number;
     currentTheme: Theme | string;
+    themes: readonly Theme[];
     gameState: GameState;
     isZenMode: boolean;
     isNote: boolean;
+    isNoteVisible: boolean;
     seconds: number;
     lastMoves: Key[];
     isMuted: boolean;

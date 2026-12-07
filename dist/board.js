@@ -85,6 +85,11 @@ export function updateSquares(state) {
 export const renderNotes = (state) => {
     const { notes, squaresElement, bounds } = state;
     const fontSize = `${bounds().width / BOARD_SIZE / 3}px`;
+    if (!state.isNoteVisible) {
+        squaresElement.querySelectorAll('.note').forEach(el => el.remove());
+        return state;
+    }
+    console.log(state.isNoteVisible, ' isNoteVisible');
     // 1. clear everything rendered last time
     squaresElement.querySelectorAll('.note').forEach(el => el.remove());
     // 2. rebuild from the data
@@ -99,7 +104,7 @@ export const renderNotes = (state) => {
             const noteElm = document.createElement('span');
             noteElm.className = 'note';
             noteElm.textContent = value;
-            noteElm.style.gridRow = `${row}`;
+            noteElm.style.gridRow = `${4 - row}`; // 4-row brings the 1,2,3 to the bottom like most of numpads
             noteElm.style.gridColumn = `${col}`;
             noteElm.style.fontSize = fontSize;
             noteElm.style.display = 'flex';

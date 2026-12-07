@@ -115,13 +115,13 @@ export const undoEvent = (state: State): State => {
   if (btn)
     btn.addEventListener('pointerdown', () => {
       if (isPlaying(state.gameState) && state.lastMoves.length > 0) {
+        console.log('bug trigged', state.lastMoves, state.gameState);
         const last = state.lastMoves.length - 1;
-        state.readonlySquares.set(state.lastMoves[last], '0');
         state.squares.set(state.lastMoves[last], '0');
 
         state.lastMoves = state.lastMoves.filter(r => r !== state.lastMoves[last]);
-
-        return Box(state).map(setDuplicates).map(renderNotes).map(updateSquares).fold(id);
+        console.log('bug trigged', state.lastMoves);
+        state.hardRerender(state);
       }
       return state;
     });
@@ -147,6 +147,7 @@ export const setNoteEvent = (state: State): State => {
 
       if (state.isNote) btn.classList.add('pressed-note');
       else btn.classList.remove('pressed-note');
+      return Box(state).map(setDuplicates).map(renderNotes).map(updateSquares).fold(id);
     });
 
   return state;

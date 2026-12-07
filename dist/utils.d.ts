@@ -18,6 +18,7 @@ export declare const addUserInput: (state: State) => (key: Key) => (value: Value
  * @returns
  */
 export declare const addNote: (state: State) => (key: Key) => (value: Value) => Notes;
+export declare const setHighlight: (state: State) => (key: Key) => State;
 export declare const removeAllNotes: (state: State) => (key: Key) => void;
 export declare const removingAllRelatedNotes: (state: State) => (key: Key) => (value: Value) => void;
 export declare const getPositionFromBound: (state: State) => (p: Position) => Position;

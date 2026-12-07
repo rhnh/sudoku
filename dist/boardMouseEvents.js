@@ -1,7 +1,7 @@
 import { renderNotes, updateSquares } from './board';
 import { Box, id } from './lib';
 import { isPlaying } from './state';
-import { addNote, addUserInput, getCommons, getKeyFromPosition, getPositionKeyAtDom, isEmptySquare, removeAllNotes, removingAllRelatedNotes, setDuplicates, } from './utils';
+import { addNote, addUserInput, getKeyFromPosition, getPositionKeyAtDom, isEmptySquare, removeAllNotes, removingAllRelatedNotes, setDuplicates, setHighlight, } from './utils';
 export const boardMouseEvent = (state) => {
     const { squaresElement: board } = state;
     board.addEventListener('pointerdown', pointerdown(state));
@@ -15,12 +15,8 @@ const pointerdown = (state) => (e) => {
     if (!key)
         return state;
     selectSquareByMPosition(state)(e)(key);
-    state.highlightedSquares = getCommons(state)(key);
+    setHighlight(state)(key);
     updateSquares(state);
-    return state;
-};
-export const setHighlight = (state) => (key) => {
-    state.highlightedSquares = getCommons(state)(key);
     return state;
 };
 export const stopDragging = (state) => {
@@ -46,7 +42,7 @@ const pointermove = (state) => (e) => {
 };
 const pointerup = (state) => (e) => {
     if (state.isDragging) {
-        if (!state.sourceElement || !state.sourceElement.firstChild)
+        if (!state.sourceElement?.firstChild)
             return;
         state.sourceElement.style.zIndex = 'unset';
         const p = state.sourceElement.firstChild;
@@ -61,39 +57,31 @@ const pointerup = (state) => (e) => {
         const value = state.squares.get(state.sourceKey);
         if (!value)
             return;
-        state.selectedSquares = [...new Set([key])];
-        if (state.readonlySquares.get(key) && state.readonlySquares.get(key) !== '0') {
+        if (isReadonly(state)) {
+            state.selectedSquares = [...new Set([key])];
             state.isDragging = false;
-            return;
+            renderBoard(state);
         }
         if (state.isNote) {
             if (state.squares.get(key) !== '0') {
+                // if the square has any value. return
                 state.selectedSquares = state.selectedSquares.filter(k => key === k);
                 state.isDragging = false;
                 return state;
             }
-            if (state.squares.get(key) !== state.readonlySquares.get(key)) {
-                state.squares.set(key, '0');
-                addNote(state)(key)(value);
-                selectSquareByMPosition(state)(e)(key);
-                state.highlightedSquares = getCommons(state)(key);
-                Box(state).map(setDuplicates).map(renderNotes).map(updateSquares).fold(id);
-            }
-            else {
-                addNote(state)(key)(value);
-                selectSquareByMPosition(state)(e)(key);
-                state.highlightedSquares = getCommons(state)(key);
-                Box(state).map(setDuplicates).map(renderNotes).map(updateSquares).fold(id);
-            }
+            addNote(state)(key)(value);
+            selectSquareByMPosition(state)(e)(key);
+            setHighlight(state)(key);
         }
         else {
+            state.selectedSquares = [];
             removeAllNotes(state)(key);
             removingAllRelatedNotes(state)(key)(value);
             addUserInput(state)(key)(value);
             selectSquareByMPosition(state)(e)(key);
-            state.highlightedSquares = getCommons(state)(key);
-            Box(state).map(setDuplicates).map(renderNotes).map(updateSquares).fold(id);
+            setHighlight(state)(key);
         }
+        renderBoard(state);
         state.isDragging = false;
     }
     return state;
@@ -158,4 +146,5 @@ export const selectSquareByMPosition = (state) => (e) => (key) => {
         state.isDragging = true;
     }
 };
+const renderBoard = (state) => Box(state).map(setDuplicates).map(renderNotes).map(updateSquares).fold(id);
 //# sourceMappingURL=boardMouseEvents.js.map

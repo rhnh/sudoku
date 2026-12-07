@@ -58,7 +58,10 @@ export const zenModeEvent = (state) => {
     const selector = '.sudoku-zen';
     const zen = state.panel.querySelector(selector);
     if (zen)
-        zen.addEventListener('pointerdown', () => {
+        zen.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log(state.gameState, 'you clicked zen mode');
             state.isZenMode = !state.isZenMode;
             state.hardRerender(state);
         });
@@ -68,7 +71,7 @@ export const themeEvent = (state) => {
     const selector = '.sudoku-themes';
     const themes = state.panel.querySelector(selector);
     if (themes)
-        themes.addEventListener('pointerdown', () => {
+        themes.addEventListener('click', () => {
             state.isModalOn = true;
             state.overlay = 'theme';
             state.hardRerender(state);

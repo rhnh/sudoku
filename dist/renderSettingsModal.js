@@ -22,11 +22,10 @@ function main() {
 export const fenEvent = (state) => {
     const selector = 'button';
     const btns = state.board.querySelectorAll(selector);
-    console.log(btns);
     btns.forEach(btn => {
         btn.addEventListener('click', () => {
             const input = state.board.querySelector('input');
-            console.log(state.squares, state.squares.size);
+            //console.log(state.squares, state.squares.size);
             if (input) {
                 state.squares = new Map();
                 const squares = read(input?.value);
