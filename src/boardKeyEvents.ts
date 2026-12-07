@@ -59,6 +59,10 @@ const onKeyDown =
       document.location.reload();
       return state;
     }
+    if (input === 'h') {
+      state.isNoteVisible = !state.isNoteVisible;
+      return Box(state).map(setDuplicates).map(renderNotes).map(updateSquares).fold(id);
+    }
     const dir = ARROWS[e.key];
     if (dir && isPlaying(state.gameState)) return moveSelection(state)(dir[0], dir[1]);
 

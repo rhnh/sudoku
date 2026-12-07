@@ -35,6 +35,7 @@ export const sudoku = ({
     solutions,
     notes: new Map(),
     isNote: false,
+    isNoteVisible: true,
     isZenMode: false,
     seconds: 0,
     lastMoves: [],

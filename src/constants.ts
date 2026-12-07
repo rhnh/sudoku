@@ -49,4 +49,5 @@ export const shortcutKeysArray: [string, string][] = [
   ['f', 'Should FEN Input'],
   ['t', 'show themes'],
   ['x', 'switch random themes'],
+  ['h', 'hide hints'],
 ];

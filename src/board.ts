@@ -90,6 +90,12 @@ export function updateSquares(state: State): State {
 export const renderNotes = (state: State): State => {
   const { notes, squaresElement, bounds } = state;
   const fontSize = `${bounds().width / BOARD_SIZE / 3}px`;
+  if (!state.isNoteVisible) {
+    squaresElement.querySelectorAll('.note').forEach(el => el.remove());
+    return state;
+  }
+
+  console.log(state.isNoteVisible, ' isNoteVisible');
 
   // 1. clear everything rendered last time
   squaresElement.querySelectorAll('.note').forEach(el => el.remove());
