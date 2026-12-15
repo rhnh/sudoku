@@ -25,6 +25,7 @@ export const sudoku = ({
   if (!root) throw new Error('No Element found');
   const headlessState: HeadlessState = {
     themes,
+    hasShownGameOverModal: false,
     currentLevel: levelEasy,
     currentTheme,
     gameState: 'idle',

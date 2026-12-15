@@ -1,8 +1,8 @@
 export const RANKS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
 export const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'] as const;
 
-export const GAME_STATES = ['idle', 'play', 'pause', 'over', 'fen'] as const;
-export const OVERLAYS = ['info', 'theme', 'settings'] as const;
+export const GAME_STATES = ['idle', 'play', 'pause', 'over'] as const;
+export const OVERLAYS = ['info', 'theme', 'settings', 'fen', 'game-over'] as const;
 export const themes = ['gruvbox', 'cobolt2', 'paper', 'dracula', 'monokai', 'tokyo-night', 'omni'] as const;
 
 export const modes = ['zen-mode'] as const;

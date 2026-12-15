@@ -1,5 +1,7 @@
 import { BOARD_SIZE } from './constants';
-import { isPlaying, type SquareElement, type State } from './state';
+import { Box, id } from './lib';
+import { hasGameOver, renderGameOver } from './renderGameOverModal';
+import { isOvered, isPlaying, type SquareElement, type State } from './state';
 import { getPositionFromBound, getPositionFromKey, getSquareNr, isEmptySquare } from './utils';
 
 export function renderSquares(state: State): State {
@@ -38,7 +40,7 @@ const getBoardSize = (state: State): number => state.container.getBoundingClient
 
 export function updateSquares(state: State): State {
   const { squaresElement, squares } = state;
-
+  let i = 0;
   for (const [k, v] of squares) {
     const square = squaresElement.querySelector<SquareElement>(`[data-key="${k}"]`);
     if (!square) continue; // shouldn't happen if renderSquares ran first
@@ -52,7 +54,9 @@ export function updateSquares(state: State): State {
     square.style.height = `${squareSize}px`;
     square.style.width = `${squareSize}px`;
     square.dataset.value = v;
-
+    if (isOvered(state.gameState)) {
+      square.classList.add('game-completed');
+    }
     if (state.isNote) {
       square.classList.add('square-note--mode');
     } else {
@@ -82,8 +86,19 @@ export function updateSquares(state: State): State {
     }
     square.classList.toggle('selected', selected.has(k));
     square.classList.toggle('highlighted', !!state.highlightedSquares.get(k));
+    //just for the animation
+    const row = Math.floor(i / 9);
+    const col = i % 9;
+    square.style.setProperty('--row', `${row}`);
+    square.style.setProperty('--col', `${col}`);
+    i++;
   }
 
+  if (hasGameOver(state)) {
+    state.board.classList.add('game-completed');
+
+    if (!state.hasShownGameOverModal) return Box(state).map(renderGameOver).fold(id);
+  }
   return state;
 }
 

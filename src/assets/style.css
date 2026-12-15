@@ -402,3 +402,49 @@ square > p {
   background-color: #261930;
   color: #3e175a;
 }
+
+/* Completion animation */
+
+.sudoku-board.game-completed {
+    animation: board-victory 0.8s ease-out;
+}
+
+@keyframes board-victory {
+    50% {
+        transform: scale(1.02);
+        filter: brightness(1.12);
+    }
+}
+
+/* Cell wave */
+.game-completed .sudoku-squares square {
+    animation: cell-victory 0.65s ease-out both;
+    animation-delay: calc(
+        (var(--row, 0) + var(--col, 0)) * 45ms
+    );
+}
+
+@keyframes cell-victory {
+    40% {
+        background-color: var(--completion-color);
+        box-shadow: inset 0 0 15px var(--completion-glow);
+    }
+}
+
+/* Grid glow */
+.game-completed .sudoku-grid {
+    animation: grid-glow 1.5s ease-in-out;
+}
+
+@keyframes grid-glow {
+    50% {
+        filter: drop-shadow(0 0 12px var(--completion-glow));
+    }
+}
+
+/* Completion message */
+.sudoku-board.game-completed::after {
+    content: "🏆 Puzzle Completed!";
+    background: var(--completion-overlay);
+    color: var(--completion-text);
+}

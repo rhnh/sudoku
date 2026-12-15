@@ -4,7 +4,8 @@ import type { State } from './state';
 
 export const modal =
   (state: State) =>
-  (content: HTMLElement): State => {
+  (content: HTMLElement) =>
+  (delay = 0): State => {
     const section = createElement({
       tag: 'section',
       classname: 'sudoku-modal',
@@ -17,6 +18,7 @@ export const modal =
     section.style.height = `${width * 8}px`;
     section.style.transform = `translate(${width / 2}px,${width / 2}px)`;
     section.style.position = 'absolute';
+    state.hasShownGameOverModal = true;
 
     content.classList.add('sudoku-modal--content');
     section.appendChild(content);
@@ -39,6 +41,8 @@ export const modal =
       section.appendChild(btn);
     });
     // state.panel.replaceChildren();
-    state.board.append(section);
+    setTimeout(() => {
+      state.board.append(section);
+    }, delay);
     return state;
   };

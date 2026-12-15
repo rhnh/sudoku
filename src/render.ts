@@ -18,6 +18,8 @@ import { updateBounds } from './utils';
 export const renderSidebar = (state: State): State => {
   const { panel } = state;
   panel.replaceChildren();
+  console.log(state.gameState, state.overlay, state.isModalOn, '  fooooo');
+
   return Box(state)
     .map(renderTimer)
     .map(renderIdleMode)
@@ -59,7 +61,6 @@ export const render = (state: State): State => {
     overlay: ${state.overlay},
   `,
   );
-
   return Box(state)
     .map(renderBase)
     .map(renderSquares)

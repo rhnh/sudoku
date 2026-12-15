@@ -11,6 +11,10 @@
   --accent-color-dark: #d79921;
   --accent-color-light: #fe801967;
   --accent-color-error: #fb4934;
+  --completion-color: rgba(0, 0, 0, 0.08);
+  --completion-glow: rgba(0, 0, 0, 0.2);
+  --completion-overlay: var(--primary-color);
+  --completion-text: white;
 }
 [data-theme=cobolt2] {
   --primary-color: #ffffff;
@@ -460,6 +464,38 @@ square > p {
 .sudoku-themes--tokyo-night {
   background-color: #261930;
   color: #3e175a;
+}
+.sudoku-board.game-completed {
+  animation: board-victory 0.8s ease-out;
+}
+@keyframes board-victory {
+  50% {
+    transform: scale(1.02);
+    filter: brightness(1.12);
+  }
+}
+.game-completed .sudoku-squares square {
+  animation: cell-victory 0.65s ease-out both;
+  animation-delay: calc((var(--row, 0) + var(--col, 0)) * 45ms);
+}
+@keyframes cell-victory {
+  40% {
+    background-color: var(--completion-color);
+    box-shadow: inset 0 0 15px var(--completion-glow);
+  }
+}
+.game-completed .sudoku-grid {
+  animation: grid-glow 1.5s ease-in-out;
+}
+@keyframes grid-glow {
+  50% {
+    filter: drop-shadow(0 0 12px var(--completion-glow));
+  }
+}
+.sudoku-board.game-completed::after {
+  content: "\1f3c6  Puzzle Completed!";
+  background: var(--completion-overlay);
+  color: var(--completion-text);
 }
 
 /* src/assets/icon-fonts.css */

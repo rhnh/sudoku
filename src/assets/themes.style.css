@@ -12,7 +12,12 @@
   --accent-color-dark: #d79921;
   --accent-color-light: #fe801967;
   --accent-color-error: #fb4934;
+    --completion-color: rgba(0, 0, 0, 0.08);
+    --completion-glow: rgba(0, 0, 0, 0.2);
+    --completion-overlay: var(--primary-color);
+    --completion-text: white;
 }
+
 
 [data-theme='cobolt2'] {
   --primary-color: #ffffff;
