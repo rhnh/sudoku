@@ -1,7 +1,7 @@
 export const RANKS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 export const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'];
-export const GAME_STATES = ['idle', 'play', 'pause', 'over', 'fen'];
-export const OVERLAYS = ['info', 'theme', 'settings'];
+export const GAME_STATES = ['idle', 'play', 'pause', 'over'];
+export const OVERLAYS = ['info', 'theme', 'settings', 'fen', 'game-over'];
 export const themes = ['gruvbox', 'cobolt2', 'paper', 'dracula', 'monokai', 'tokyo-night', 'omni'];
 export const modes = ['zen-mode'];
 export const BOARD_SIZE = 9;

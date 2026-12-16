@@ -9,7 +9,7 @@ export const renderInfo = (state: State): State =>
 export const info = (state: State): State => {
   const content = createElement({ tag: 'section', classname: 'content' });
   content.appendChild(main());
-  return modal(state)(content);
+  return modal(state)(content)(0);
 };
 
 export const event = (state: State): State => {

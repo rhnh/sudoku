@@ -16,6 +16,7 @@ export const sudoku = ({ root, levelEasy = 37, currentTheme = 'dracula', squares
         throw new Error('No Element found');
     const headlessState = {
         themes,
+        hasShownGameOverModal: false,
         currentLevel: levelEasy,
         currentTheme,
         gameState: 'idle',

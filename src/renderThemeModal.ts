@@ -28,7 +28,7 @@ const theme = (state: State): State => {
     section.appendChild(btn);
   });
   state.customizationElement = section;
-  return modal(state)(section);
+  return modal(state)(section)(0);
 };
 
 export const customizationEvent = (state: State): State => {

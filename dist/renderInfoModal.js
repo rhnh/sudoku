@@ -5,7 +5,7 @@ export const renderInfo = (state) => state.isModalOn && state.overlay === 'info'
 export const info = (state) => {
     const content = createElement({ tag: 'section', classname: 'content' });
     content.appendChild(main());
-    return modal(state)(content);
+    return modal(state)(content)(0);
 };
 export const event = (state) => {
     const selector = '.sudoku-close';

@@ -1,6 +1,6 @@
 import { BOARD_SIZE, PLAY_MODE_BTNS } from './constants';
 import { createElement, getItems } from './lib';
-export const modal = (state) => (content) => {
+export const modal = (state) => (content) => (delay = 0) => {
     const section = createElement({
         tag: 'section',
         classname: 'sudoku-modal',
@@ -12,6 +12,7 @@ export const modal = (state) => (content) => {
     section.style.height = `${width * 8}px`;
     section.style.transform = `translate(${width / 2}px,${width / 2}px)`;
     section.style.position = 'absolute';
+    state.hasShownGameOverModal = true;
     content.classList.add('sudoku-modal--content');
     section.appendChild(content);
     const btns = getItems(PLAY_MODE_BTNS)('sudoku-remove');
@@ -31,7 +32,9 @@ export const modal = (state) => (content) => {
         section.appendChild(btn);
     });
     // state.panel.replaceChildren();
-    state.board.append(section);
+    setTimeout(() => {
+        state.board.append(section);
+    }, delay);
     return state;
 };
 //# sourceMappingURL=modal.js.map

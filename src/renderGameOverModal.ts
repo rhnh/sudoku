@@ -1,7 +1,5 @@
-import { renderSquares, updateSquares } from './board';
 import { Box, createElement, id } from './lib';
 import { modal } from './modal';
-import { render } from './render';
 import type { State } from './state';
 import type { Squares } from './types';
 export const isFulled = (squares: Squares): boolean =>

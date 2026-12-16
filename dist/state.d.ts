@@ -58,6 +58,7 @@ export interface HeadlessState {
     lastMoves: Key[];
     isMuted: boolean;
     isModalOn: boolean;
+    hasShownGameOverModal: boolean;
     keyListenerBound: boolean;
     overlay?: Overlay;
     observer?: ResizeObserver;

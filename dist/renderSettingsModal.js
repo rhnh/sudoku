@@ -5,7 +5,7 @@ export const renderSettings = (state) => state.isModalOn && state.overlay === 's
 export const settings = (state) => {
     const content = createElement({ tag: 'section', classname: 'content' });
     content.append(main());
-    return modal(state)(content);
+    return modal(state)(content)(0);
 };
 function main() {
     const el = createElement({ tag: 'section', classname: 'setting-main' });

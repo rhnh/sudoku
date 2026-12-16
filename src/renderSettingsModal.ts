@@ -11,7 +11,7 @@ export const settings = (state: State): State => {
 
   content.append(main());
 
-  return modal(state)(content);
+  return modal(state)(content)(0);
 };
 
 function main(): HTMLElement {
