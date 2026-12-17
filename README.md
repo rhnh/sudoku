@@ -18,3 +18,22 @@
 | Ctrl+Click           | Select multiple squares |
 | Ctrl+s               | show FEN Input          |
 
+
+## Screenshots
+
+### drag-and-drop
+
+![drag-and-drop](./public/drag-and-drop.gif)
+
+### finish
+
+![finish](./public/finish.gif)
+
+### themes
+
+![themes](./public/themes.gif)
+
+### zen
+
+![zen](./public/zen.gif)
+
